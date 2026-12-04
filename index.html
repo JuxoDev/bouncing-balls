@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Bouncing Balls</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main aria-label="Bouncing balls playground">
+      <canvas id="playground" aria-label="Click anywhere to add a bouncing ball"></canvas>
+      <button id="clear-balls" class="clear-button" type="button" hidden>Clear balls</button>
+      <section class="color-panel" aria-labelledby="color-title">
+        <h1 id="color-title">Ball color range</h1>
+        <div class="range-labels">
+          <span>From <output id="hue-start-value" for="hue-start">165°</output></span>
+          <span>To <output id="hue-end-value" for="hue-end">245°</output></span>
+        </div>
+        <div class="dual-range" id="hue-range" role="group" aria-label="Choose the ball color range">
+          <div class="hue-spectrum" aria-hidden="true"></div>
+          <div id="hue-start" class="range-thumb" role="slider" tabindex="0" aria-label="Lower color bound" aria-valuemin="0" aria-valuemax="235" aria-valuenow="165"></div>
+          <div id="hue-end" class="range-thumb" role="slider" tabindex="0" aria-label="Upper color bound" aria-valuemin="175" aria-valuemax="360" aria-valuenow="245"></div>
+        </div>
+        <label class="saturation-control" for="saturation">
+          <span class="saturation-label">Saturation <output id="saturation-value" for="saturation">65%</output></span>
+          <span class="saturation-track">
+            <span class="saturation-preview" aria-hidden="true"></span>
+            <input id="saturation" type="range" min="0" max="100" value="65" aria-label="Ball saturation" />
+          </span>
+        </label>
+      </section>
+      <p class="hint" aria-hidden="true">Click anywhere to add a ball</p>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>

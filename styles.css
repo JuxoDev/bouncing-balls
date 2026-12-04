@@ -1,0 +1,233 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+main,
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.clear-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  padding: 9px 13px;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #fff;
+  color: #27272a;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+}
+
+.clear-button:hover {
+  background: #f4f4f5;
+}
+
+.clear-button:focus-visible {
+  outline: 2px solid #71717a;
+  outline-offset: 2px;
+}
+
+.color-panel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  width: 230px;
+  padding: 14px 16px 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 7%);
+}
+
+.color-panel h1 {
+  margin: 0 0 10px;
+  color: #27272a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #52525b;
+  font-size: 11px;
+}
+
+.range-labels output {
+  color: #27272a;
+  font-variant-numeric: tabular-nums;
+}
+
+.dual-range {
+  position: relative;
+  height: 24px;
+  margin: 3px 7px 0;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.hue-spectrum {
+  position: absolute;
+  top: 9px;
+  right: 0;
+  left: 0;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, hsl(0 80% 55%), hsl(60 80% 55%), hsl(120 80% 45%), hsl(180 80% 45%), hsl(240 80% 58%), hsl(300 80% 55%), hsl(360 80% 55%));
+}
+
+.range-thumb {
+  position: absolute;
+  top: 50%;
+  left: var(--position, 50%);
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: hsl(var(--hue, 210) 65% 42%);
+  box-shadow: 0 0 0 1px rgb(39 39 42 / 55%);
+  pointer-events: none;
+}
+
+.range-thumb:focus-visible {
+  outline: 2px solid #27272a;
+  outline-offset: 3px;
+}
+
+.saturation-control {
+  display: block;
+  margin-top: 11px;
+}
+
+.saturation-label {
+  display: flex;
+  justify-content: space-between;
+  color: #52525b;
+  font-size: 11px;
+}
+
+.saturation-label output {
+  color: #27272a;
+  font-variant-numeric: tabular-nums;
+}
+
+.saturation-track {
+  position: relative;
+  display: block;
+  height: 20px;
+  margin-top: 3px;
+}
+
+.saturation-preview {
+  position: absolute;
+  top: 7px;
+  right: 0;
+  left: 0;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, hsl(var(--preview-hue, 205) 0% 30%), hsl(var(--preview-hue, 205) 100% 30%));
+}
+
+.saturation-track input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.saturation-track input::-webkit-slider-runnable-track {
+  height: 6px;
+  background: transparent;
+}
+
+.saturation-track input::-moz-range-track {
+  height: 6px;
+  background: transparent;
+}
+
+.saturation-track input::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -4.5px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--preview-color, hsl(205 65% 30%));
+  box-shadow: 0 0 0 1px rgb(39 39 42 / 45%);
+}
+
+.saturation-track input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--preview-color, hsl(205 65% 30%));
+  box-shadow: 0 0 0 1px rgb(39 39 42 / 45%);
+}
+
+.saturation-track input:focus-visible {
+  outline: 2px solid #71717a;
+  outline-offset: 3px;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  margin: 0;
+  transform: translateX(-50%);
+  z-index: 0;
+  color: #a1a1aa;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 520px) {
+  .clear-button {
+    top: 14px;
+    left: 14px;
+  }
+
+  .color-panel {
+    top: 70px;
+    right: 14px;
+    width: 210px;
+  }
+}
